@@ -1,0 +1,16 @@
+[Unit]
+Description=PTP Grandmaster (ptp4l)
+Documentation=file:/etc/ptp-lab/gm/ptp4l.conf
+After=network-online.target chrony.service
+Wants=chrony.service network-online.target
+Before=ptp-phc2sys.service
+
+[Service]
+Type=simple
+EnvironmentFile=-/etc/default/ptp-gm
+ExecStart=/usr/sbin/ptp4l -f /etc/ptp-lab/gm/ptp4l.conf -i enp0s31f6 -m
+Restart=on-failure
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target

@@ -1,0 +1,6 @@
+# Chrony sources fragment for ECHO time (installed by scripts/install-gm.sh).
+# Replace the server line with your ECHO NTP hostname or IP before installing.
+
+server echo.example.com iburst
+maxdistance 1.0
+minsources 1

@@ -1,0 +1,11 @@
+[Unit]
+Description=PTP Slave (stub — configure on slave host)
+After=network-online.target
+
+[Service]
+Type=oneshot
+ExecStart=/bin/false
+RemainAfterExit=no
+
+[Install]
+WantedBy=multi-user.target

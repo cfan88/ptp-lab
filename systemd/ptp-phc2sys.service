@@ -1,0 +1,16 @@
+[Unit]
+Description=Sync PHC to system clock for PTP GM (phc2sys)
+Documentation=file:/etc/ptp-lab/gm/phc2sys.conf
+After=ptp-gm.service chrony.service
+Requires=ptp-gm.service
+PartOf=ptp-gm.service
+
+[Service]
+Type=simple
+EnvironmentFile=-/etc/default/ptp-gm
+ExecStart=/usr/sbin/phc2sys -s CLOCK_REALTIME -c enp0s31f6 -w -m
+Restart=on-failure
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target
